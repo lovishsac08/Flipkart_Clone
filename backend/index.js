@@ -13,6 +13,10 @@ const JWT_SECRET = 'supersecret_flipkart_clone_jwt_key_123';
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.send('Flipkart Clone API is running!');
+});
+
 // Auth Middleware
 const requireAuth = (req, res, next) => {
   const header = req.header('Authorization');
@@ -298,7 +302,7 @@ app.post('/api/orders', requireAuth, async (req, res) => {
   }
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
